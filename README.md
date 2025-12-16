@@ -1,73 +1,155 @@
-# React + TypeScript + Vite
+# 💊 NovaRx - Interactive 3D Pharmacy Homepage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+![NovaRx Banner](https://img.shields.io/badge/NovaRx-Pharmacy-00d4ff?style=for-the-badge&logo=react&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.181-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.2-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
-## React Compiler
+**An immersive 3D pharmacy homepage featuring an interactive galaxy space background with hand gesture controls**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[🚀 Live Demo](#) • [📖 Documentation](#features) • [🤝 Contributing](#contributing)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 🌌 **Interactive 3D Galaxy Background** - Stunning particle-based galaxy simulation using Three.js
+- 🖐️ **Hand Gesture Controls** - Control the camera with your hand movements using MediaPipe Vision
+- ⚡ **Blazing Fast** - Built with Vite for lightning-fast development and optimized production builds
+- 🎨 **Smooth Animations** - Powered by Framer Motion for fluid UI transitions
+- 📱 **Responsive Design** - Works seamlessly across all device sizes
+- 🔧 **TypeScript** - Full type safety for better development experience
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🛠️ Tech Stack
+
+| Category          | Technology                                    |
+| ----------------- | --------------------------------------------- |
+| **Frontend**      | React 19, TypeScript                          |
+| **3D Graphics**   | Three.js, React Three Fiber, React Three Drei |
+| **Hand Tracking** | MediaPipe Tasks Vision                        |
+| **Animations**    | Framer Motion                                 |
+| **Build Tool**    | Vite                                          |
+| **Linting**       | ESLint                                        |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18 or higher)
+- **npm** or **yarn**
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/codewithdisloyal/pharmacy-shop.git
+   cd pharmacy-shop
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:5173`
+
+---
+
+## 📁 Project Structure
+
+```
+nova-rx/
+├── public/              # Static assets
+├── src/
+│   ├── assets/          # Images and media
+│   ├── components/
+│   │   ├── Galaxy.tsx       # 3D Galaxy particle system
+│   │   ├── HandController.tsx  # MediaPipe hand tracking
+│   │   └── UIOverlay.tsx    # UI controls overlay
+│   ├── App.tsx          # Main application component
+│   ├── App.css          # App styles
+│   ├── index.css        # Global styles
+│   └── main.tsx         # Entry point
+├── index.html           # HTML template
+├── package.json         # Dependencies
+├── tsconfig.json        # TypeScript config
+└── vite.config.ts       # Vite config
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🎮 Usage
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Camera Controls
+
+1. Click the **"Enable Camera"** button to activate hand tracking
+2. Move your hand in front of the camera:
+   - **Move hand left/right** → Rotate galaxy horizontally
+   - **Move hand up/down** → Rotate galaxy vertically
+   - **Move hand forward/backward** → Zoom in/out
+
+---
+
+## 📜 Available Scripts
+
+| Command           | Description              |
+| ----------------- | ------------------------ |
+| `npm run dev`     | Start development server |
+| `npm run build`   | Build for production     |
+| `npm run preview` | Preview production build |
+| `npm run lint`    | Run ESLint               |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**codewithdisloyal**
+
+- GitHub: [@codewithdisloyal](https://github.com/codewithdisloyal)
+
+---
+
+<div align="center">
+
+Made with ❤️ and ☕
+
+⭐ Star this repository if you found it helpful!
+
+</div>
